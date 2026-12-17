@@ -1,0 +1,500 @@
+{
+  "cards": [
+    {
+      "id": "fishman",
+      "check_number": 1,
+      "artwork": "artwork/fishman.png",
+      "name": "Fishman",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "trigger": { "event": "recruit" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "blades": 1 } }] }
+      ]
+    },
+    {
+      "id": "frog-whale",
+      "check_number": 2,
+      "artwork": "artwork/frog-whale.png",
+      "name": "Frog Whale",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 1 },
+      "renown": 1,
+      "abilities": [
+        { "trigger": { "event": "hunt_failed" }, "optional": true, "cost": [{ "kind": "move", "target": { "zone": "hand" }, "to": "discard" }], "effects": [{ "kind": "reduce_company_loss", "amount": 1 }] }
+      ]
+    },
+    {
+      "id": "bog-frog",
+      "check_number": 3,
+      "artwork": "artwork/bog-frog.png",
+      "name": "Bog Frog",
+      "theme": "deepkin",
+      "quantity": 1,
+      "action": "boast",
+      "helpers": { "mystics": 2 },
+      "cost": { "blades": 1, "mystics": 2 },
+      "renown": 0,
+      "abilities": [
+        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 2 }] }
+      ]
+    },
+    {
+      "id": "fen-frog",
+      "check_number": 3,
+      "artwork": "artwork/fen-frog.png",
+      "name": "Fen Frog",
+      "theme": "deepkin",
+      "quantity": 1,
+      "action": "recruit",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 3, "mystics": 3 },
+      "renown": 8,
+      "abilities": [
+        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_for_other_families", "amount": 3 }] }
+      ]
+    },
+    {
+      "id": "salamander",
+      "check_number": 3,
+      "artwork": "artwork/salamander.png",
+      "name": "Salamander",
+      "theme": "deepkin",
+      "quantity": 1,
+      "action": "boast",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "beast", "helpers": { "blades": 1 } }] }
+      ]
+    },
+    {
+      "id": "demon-dog",
+      "check_number": 3,
+      "artwork": "artwork/demon-dog.png",
+      "name": "Demon Dog",
+      "theme": "aberration",
+      "quantity": 1,
+      "action": "recruit",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 2, "mystics": 1 },
+      "renown": 2,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "beast", "helpers": { "mystics": 1 } }] }
+      ]
+    },
+    {
+      "id": "unarmed-troll",
+      "check_number": 4,
+      "artwork": "artwork/unarmed-troll.png",
+      "name": "Unarmed Troll",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 3, "mystics": 2 },
+      "renown": 8,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 3, "keep": 2 }] }
+      ]
+    },
+    {
+      "id": "armed-troll",
+      "check_number": 4,
+      "artwork": "artwork/armed-troll.png",
+      "name": "Armed Troll",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 2 },
+      "renown": 0,
+      "abilities": [
+        { "trigger": { "event": "hunt_fully_paid" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+      ]
+    },
+    {
+      "id": "serpent-ferret",
+      "check_number": 2,
+      "artwork": "artwork/serpent-ferret.png",
+      "name": "Serpent Ferret",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "mystics": 2 },
+      "cost": { "blades": 2, "mystics": 1 },
+      "renown": 3,
+      "abilities": [
+        { "trigger": { "event": "hunt_preparation" }, "effects": [{ "kind": "peek", "source": "deck", "amount": 1 }] },
+        { "trigger": { "event": "hunt_preparation" }, "optional": true, "cost": [{ "kind": "move", "target": { "zone": "hand" }, "to": "discard" }], "effects": [{ "kind": "flee" }] }
+      ]
+    },
+    {
+      "id": "kasa-obake",
+      "check_number": 3,
+      "artwork": "artwork/kasa-obake.png",
+      "name": "Kasa Obake",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 2, "mystics": 3 },
+      "renown": 8,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_boast" }] }
+      ]
+    },
+    {
+      "id": "sphynx",
+      "check_number": 3,
+      "artwork": "artwork/sphynx.png",
+      "name": "Sphinx",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 2,
+      "abilities": [
+        { "trigger": { "event": "hunt_check", "family": "beast" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
+      ]
+    },
+    {
+      "id": "crab-turtle-creature",
+      "check_number": 4,
+      "artwork": "artwork/crab-turtle-creature.png",
+      "name": "Crab Turtle",
+      "theme": "deepkin",
+      "quantity": 1,
+      "action": "recruit",
+      "helpers": { "mystics": 2 },
+      "cost": { "mystics": 1 },
+      "renown": 0,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "aberration", "helpers": { "mystics": 1 } }] }
+      ]
+    },
+    {
+      "id": "leviathan",
+      "check_number": 3,
+      "artwork": "artwork/leviathan.png",
+      "name": "Leviathan",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "blades": 2 },
+      "cost": { "blades": 2, "mystics": 2 },
+      "renown": 5,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_recruit" }] }
+      ]
+    },
+    {
+      "id": "merguy",
+      "check_number": 4,
+      "artwork": "artwork/merguy.png",
+      "name": "Merguy",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 2, "mystics": 1 },
+      "renown": 2,
+      "abilities": [
+        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "blades": 1 }, "per": { "zone": "fulfilled_contracts", "theme": "deepkin" } }] }
+      ]
+    },
+    {
+      "id": "bird-of-horror",
+      "check_number": 1,
+      "artwork": "artwork/bird-of-horror.png",
+      "name": "Bird of Horror",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 2, "mystics": 2 },
+      "renown": 6,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+      ]
+    },
+    {
+      "id": "bird-of-terror",
+      "check_number": 1,
+      "artwork": "artwork/bird-of-terror.png",
+      "name": "Bird of Terror",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 2, "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "trigger": { "event": "boast" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+      ]
+    },
+    {
+      "id": "ash-cicada",
+      "check_number": 1,
+      "artwork": "artwork/ash-cicada.png",
+      "name": "Ash Cicada",
+      "theme": "beast",
+      "quantity": 1,
+      "action": "boast",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 1, "mystics": 2 },
+      "renown": 1,
+      "abilities": [
+        { "trigger": { "event": "hunt_fully_paid" }, "effects": [{ "kind": "draw", "source": "deck", "per": { "zone": "fulfilled_contracts", "unique": "theme" } }] }
+      ]
+    },
+    {
+      "id": "dusk-cicada",
+      "check_number": 2,
+      "artwork": "artwork/dusk-cicada.png",
+      "name": "Dusk Cicada",
+      "theme": "beast",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "blades": 2 },
+      "cost": { "blades": 2, "mystics": 3 },
+      "renown": 7,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_hunt", "source": "deck", "discount": { "blades": 1, "mystics": 1 } }] }
+      ]
+    },
+    {
+      "id": "thorn-cicada",
+      "check_number": 1,
+      "artwork": "artwork/thorn-cicada.png",
+      "name": "Thorn Cicada",
+      "theme": "beast",
+      "quantity": 1,
+      "action": "recruit",
+      "helpers": { "mystics": 2 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "aberration", "helpers": { "blades": 1 } }] }
+      ]
+    },
+    {
+      "id": "pale-faced-cicada",
+      "check_number": 1,
+      "artwork": "artwork/pale-faced-cicada.png",
+      "name": "Pale Cicada",
+      "theme": "aberration",
+      "quantity": 1,
+      "action": "hunt",
+      "helpers": { "mystics": 2 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "deepkin", "helpers": { "blades": 1 } }] }
+      ]
+    },
+    {
+      "id": "hollow-faced-cicada",
+      "check_number": 3,
+      "artwork": "artwork/hollow-faced-cicada.png",
+      "name": "Hollow Cicada",
+      "theme": "aberration",
+      "quantity": 1,
+      "action": "hunt",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 2, "mystics": 2 },
+      "renown": 5,
+      "abilities": [
+        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "aberration", "amount": 1 }] }
+      ]
+    },
+    {
+      "id": "bramble-bug-monster",
+      "check_number": 1,
+      "artwork": "artwork/bramble-bug-monster.png",
+      "name": "Bramble Bug",
+      "theme": "beast",
+      "quantity": 1,
+      "action": "hunt",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 1 },
+      "renown": 0,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "deepkin", "helpers": { "mystics": 1 } }] }
+      ]
+    },
+    {
+      "id": "burrow-bug-monster",
+      "check_number": 2,
+      "artwork": "artwork/burrow-bug-monster.png",
+      "name": "Burrow Bug",
+      "theme": "beast",
+      "quantity": 1,
+      "action": "hunt",
+      "helpers": { "blades": 2 },
+      "cost": { "blades": 2, "mystics": 1 },
+      "renown": 2,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "per": { "zone": "fulfilled_contracts", "theme": "beast" }, "group_size": 2, "helpers": { "blades": 1 } }] }
+      ]
+    },
+    {
+      "id": "mire-worm",
+      "check_number": 2,
+      "artwork": "artwork/mire-worm.png",
+      "name": "Mire Worm",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 3, "mystics": 3 },
+      "renown": 8,
+      "abilities": [
+        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "deepkin", "amount": 1 }] }
+      ]
+    },
+    {
+      "id": "deep-worm",
+      "check_number": 2,
+      "artwork": "artwork/deep-worm.png",
+      "name": "Deep Worm",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 3, "mystics": 3 },
+      "renown": 8,
+      "abilities": [
+        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "beast", "amount": 1 }] }
+      ]
+    },
+    {
+      "id": "root-worm",
+      "check_number": 4,
+      "artwork": "artwork/root-worm.png",
+      "name": "Root Worm",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 1, "mystics": 3 },
+      "renown": 6,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 2 }] }
+      ]
+    },
+    {
+      "id": "worm-swarm",
+      "check_number": 3,
+      "artwork": "artwork/worm-swarm.png",
+      "name": "Worm Swarm",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "mystics": 2 },
+      "cost": { "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+      ]
+    },
+    {
+      "id": "worm-zombie",
+      "check_number": 4,
+      "artwork": "artwork/worm-zombie.png",
+      "name": "Worm Zombie",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "blades": 2 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 2,
+      "abilities": [
+        { "trigger": { "event": "hunt_failed" }, "effects": [{ "kind": "keep_hunt_action", "source": "discard" }] }
+      ]
+    },
+    {
+      "id": "wormless-zombie",
+      "check_number": 2,
+      "artwork": "artwork/wormless-zombie.png",
+      "name": "Zombie",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "mystics": 2 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 2,
+      "abilities": [
+        { "trigger": { "event": "hunt_check", "family": "aberration" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
+      ]
+    },
+    {
+      "id": "slimy-eggs",
+      "check_number": 1,
+      "artwork": "artwork/slimy-eggs.png",
+      "name": "Slimy Eggs",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 1, "mystics": 2 },
+      "renown": 2,
+      "abilities": [
+        { "trigger": { "event": "hunt_risky_success" }, "effects": [{ "kind": "draw", "source": "deck", "per": { "zone": "fulfilled_contracts", "theme": "aberration" } }] }
+      ]
+    },
+    {
+      "id": "worm-flying",
+      "check_number": 2,
+      "artwork": "artwork/worm-flying.png",
+      "name": "Flying Worm",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "hunt",
+      "helpers": { "mystics": 2 },
+      "cost": { "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "trigger": { "event": "hunt_check", "family": "deepkin" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
+      ]
+    },
+    {
+      "id": "slime-dripping",
+      "check_number": 4,
+      "artwork": "artwork/slime-dripping.png",
+      "name": "Dripping Slime",
+      "theme": "aberration",
+      "quantity": 2,
+      "action": "boast",
+      "helpers": { "mystics": 1 },
+      "cost": { "blades": 1, "mystics": 1 },
+      "renown": 0,
+      "abilities": [
+        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "mystics": 1 }, "per": { "zone": "fulfilled_contracts", "unique": "theme" } }] }
+      ]
+    },
+    {
+      "id": "sea-slug-monster",
+      "check_number": 1,
+      "artwork": "artwork/sea-slug-monster.png",
+      "name": "Sea Slug",
+      "theme": "deepkin",
+      "quantity": 2,
+      "action": "recruit",
+      "helpers": { "blades": 1 },
+      "cost": { "blades": 2, "mystics": 1 },
+      "renown": 1,
+      "abilities": [
+        { "persistent": true, "effects": [{ "kind": "hunt_discount", "per": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "group_size": 2, "helpers": { "mystics": 1 } }] }
+      ]
+    }
+  ]
+}
