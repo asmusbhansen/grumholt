@@ -342,7 +342,7 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .tablet .inn-trophy-totals { font-size:13px; }
 
 .inn-compact-art img { inset:7% 0; height:86%; }
-.inn-compact-art img[src*="ferret"],.inn-compact-art img[src*="burrow"],.inn-compact-art img[src*="flying"] { inset:5% -1%; width:102%;height:90%; }
+.inn-compact-art:is([data-design="serpent-ferret"],[data-design="burrow-bug-monster"],[data-design="worm-flying"]) img { inset:5% -1%; width:102%;height:90%; }
 
 .tablet .inn-identity {gap:6px;}
 .tablet .inn-compact-footer {font-size:18px;}
