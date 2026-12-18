@@ -57,7 +57,15 @@
       "cost": { "blades": 3, "mystics": 3 },
       "renown": 8,
       "abilities": [
-        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_for_other_families", "amount": 3 }] }
+        {
+          "trigger": { "event": "game_end" },
+          "conditions": [
+            { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 1 },
+            { "target": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "at_least": 1 },
+            { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 1 }
+          ],
+          "effects": [{ "kind": "gain_renown", "amount": 3 }]
+        }
       ]
     },
     {
@@ -117,7 +125,7 @@
       "cost": { "blades": 2 },
       "renown": 0,
       "abilities": [
-        { "trigger": { "event": "hunt_fully_paid" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+        { "trigger": { "event": "hunt_fully_paid" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 1 }] }
       ]
     },
     {
@@ -358,7 +366,7 @@
       "cost": { "blades": 3, "mystics": 3 },
       "renown": 8,
       "abilities": [
-        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "deepkin", "amount": 1 }] }
+        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "beast", "amount": 1 }] }
       ]
     },
     {
@@ -373,7 +381,7 @@
       "cost": { "blades": 3, "mystics": 3 },
       "renown": 8,
       "abilities": [
-        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "beast", "amount": 1 }] }
+        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "deepkin", "amount": 1 }] }
       ]
     },
     {
@@ -478,7 +486,16 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 0,
       "abilities": [
-        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "mystics": 1 }, "per": { "zone": "fulfilled_contracts", "unique": "theme" } }] }
+        {
+          "trigger": { "event": "boast" },
+          "optional": true,
+          "conditions": [
+            { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 1 },
+            { "target": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "at_least": 1 },
+            { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 1 }
+          ],
+          "effects": [{ "kind": "stock", "source": "hand", "helpers": { "mystics": 1 }, "amount": 2 }]
+        }
       ]
     },
     {
