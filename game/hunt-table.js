@@ -382,7 +382,7 @@ export function attach(board, game) {
         ghost.style.left=(event.clientX-drag.x+drag.home.x)+'px';
         ghost.style.top=(event.clientY-drag.y+drag.home.y)+'px';
         const target = targetAt(event.clientX, event.clientY);
-        setHint(verb,target?.dataset.dropLabel || drag.play || drag.label);
+        setHint(verb,target?.dataset.dropLabel || drag.hint);
         verb.style.left=Math.max(4,Math.min(innerWidth-verb.offsetWidth-5,rect(ghost).right+8))+'px';
         verb.style.top=Math.max(4,Math.min(innerHeight-40,event.clientY-16))+'px';
         if (over !== target) {
@@ -405,8 +405,11 @@ export function attach(board, game) {
         const label = face?.querySelector('.inn-identity strong')?.textContent ||
             source.getAttribute('aria-label') || source.textContent.trim();
         const visual=source.querySelector('.inn-token') || source;
-        drag = { source, face, id, visual, home:rect(visual), label, play: face?.dataset.play, version: Number(board.dataset.version),
-            targets: new Set(source.dataset.drops.split(' ')), pointer: event.pointerId,
+        const targets = new Set(source.dataset.drops.split(' '));
+        const play = targets.has('play') && face?.dataset.play;
+        const only = targets.size === 1 ? board.querySelector('[data-zone="' + CSS.escape(source.dataset.drops) + '"]') : null;
+        drag = { source, face, id, visual, home:rect(visual), hint:play || only?.dataset.hint || label, play, version: Number(board.dataset.version),
+            targets, pointer: event.pointerId,
             x: event.clientX, y: event.clientY, threshold: event.pointerType === 'touch' ? 10 : 6 };
     }, { signal });
     window.addEventListener('pointermove', track, { signal, passive: false });

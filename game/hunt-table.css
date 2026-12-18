@@ -324,7 +324,7 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-cost p small { position:absolute; top:100%; font-size:11px; }
 .inn-commit-hint { display:inline-block; width:175px; }
 .tablet .inn-commit-hint { width:auto; font-size:14px; }
-.inn-trophy-row[data-toast] { background:#ccc; }
+.inn-trophy-row:is([data-toast],[data-reward]) { background:#d8e2d4; box-shadow:inset 3px 0 #52643a; }
 
 
 .inn-decision.paper:has(.inn-held:not(:empty)) .inn-decision-copy p { display:none; }
@@ -393,3 +393,37 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-face[data-dimmed]:not(:hover,:focus-visible,[aria-expanded=true]) img { filter: grayscale(1); opacity: .68; }
 .inn-draw .inn-drop-message { width:auto; height:auto; aspect-ratio:auto; }
 [data-area=discard] :is(.inn-compact-footer,.inn-identity small,.inn-hunt-info) { display:none; }
+
+/* Preserve the rest of the card when only its printed action is blocked. */
+.inn-face[data-action-blocked] .inn-compact-footer > .icon { opacity:.32; }
+.inn-face[data-action-blocked] .inn-compact-footer { position:relative; }
+.inn-face[data-action-blocked] .inn-compact-footer::after {
+    content:""; position:absolute; width:24px; height:2px; left:calc(22% - 12px);
+    transform:rotate(-45deg); background:#777;
+}
+.inn-hand > .inn-drop-message {
+    inset:0 auto auto 50%; transform:translateX(-50%); height:21px; padding:0 12px;
+    background:#fbf8ef; color:#202020; font-size:14px;
+}
+.inn-controls .inn-plan { border:1px solid #999; background:transparent; color:inherit; font-size:15px; }
+.inn-controls .inn-plan[aria-pressed=true] { color:#222; background:#fbf8ef; }
+.inn-decision-copy .inn-plan-note { font-size:14px; margin-top:5px; }
+.inn-risk {
+    position:absolute; left:0; top:calc(100% + 2px); width:100%;
+    font:bold 13px/19px "DM Sans"; color:#fff;
+}
+.inn-face[data-dimmed] .inn-risk { color:#ccc; }
+.inn-face[data-planning] :is(.inn-compact-art,.inn-compact-effect) { display:none; }
+.inn-face[data-planning] .inn-compact { justify-content:space-between; }
+.inn-face[data-planning] .inn-hunt-info { bottom:49%; height:24px; background:transparent; }
+.inn-face[data-planning] .inn-risk { top:54%; color:#202020; }
+.inn-hunt-info > span { white-space:nowrap; }
+.inn-hunt-info .icon { width:1.04em; height:1.04em; vertical-align:-.14em; }
+.inn-after { margin-top:6px; font-size:16px; font-weight:bold; }
+.inn-after .icon { width:1.1em; height:1.1em; vertical-align:-.17em; }
+.inn-outcome:has(.inn-win-preview) p { margin:3px 0; }
+.inn-win-preview { margin:0 0 5px; font:bold 14px/17px "DM Sans"; color:#39542e; }
+.tablet .inn-win-preview,.tablet .inn-decision-copy .inn-plan-note { font-size:13px; }
+.tablet .inn-after { font-size:14px; }
+.inn-recruit:has(.inn-after) p,.inn-toast p { margin-top:4px; }
+.inn-decision-copy:has(.inn-plan-note) p { margin-top:4px; }

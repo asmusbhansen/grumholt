@@ -39,7 +39,7 @@
       "quantity": 1,
       "action": "boast",
       "helpers": { "mystics": 2 },
-      "cost": { "blades": 1, "mystics": 2 },
+      "cost": { "blades": 2, "mystics": 2 },
       "renown": 0,
       "abilities": [
         { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 2 }] }
@@ -238,7 +238,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 1,
       "abilities": [
-        { "trigger": { "event": "boast" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+        { "trigger": { "event": "recruit" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
       ]
     },
     {
