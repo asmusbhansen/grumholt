@@ -23,7 +23,7 @@
       "theme": "deepkin",
       "quantity": 2,
       "action": "boast",
-      "helpers": { "blades": 1 },
+      "helpers": { "mystics": 1 },
       "cost": { "blades": 1 },
       "renown": 1,
       "abilities": [
@@ -38,11 +38,11 @@
       "theme": "deepkin",
       "quantity": 1,
       "action": "boast",
-      "helpers": { "mystics": 2 },
+      "helpers": { "blades": 2 },
       "cost": { "blades": 2, "mystics": 1 },
-      "renown": 0,
+      "renown": 3,
       "abilities": [
-        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 2 }] }
+        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "mystics": 1 } }] }
       ]
     },
     {
@@ -51,22 +51,17 @@
       "artwork": "artwork/fen-frog.png",
       "name": "Fen Frog",
       "theme": "deepkin",
-      "quantity": 1,
-      "action": "recruit",
+      "quantity": 2,
+      "action": "boast",
       "helpers": { "blades": 1 },
       "cost": { "blades": 3, "mystics": 3 },
-      "renown": 8,
+      "renown": 5,
       "abilities": [
-        {
-          "trigger": { "event": "game_end" },
-          "conditions": [
-            { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 1 },
-            { "target": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "at_least": 1 },
-            { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 1 }
-          ],
-          "effects": [{ "kind": "gain_renown", "amount": 3 }]
-        }
-      ]
+          {
+            "trigger": { "event": "game_end" },
+            "effects": [{ "kind": "renown_per_family_triplet", "amount": 3 }]
+          }
+        ]
     },
     {
       "id": "salamander",
@@ -78,7 +73,7 @@
       "action": "boast",
       "helpers": { "blades": 1 },
       "cost": { "blades": 1, "mystics": 1 },
-      "renown": 1,
+      "renown": 2,
       "abilities": [
         { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "beast", "helpers": { "blades": 1 } }] }
       ]
@@ -90,10 +85,10 @@
       "name": "Demon Dog",
       "theme": "aberration",
       "quantity": 1,
-      "action": "recruit",
-      "helpers": { "blades": 1 },
+      "action": "hunt",
+      "helpers": { "mystics": 1 },
       "cost": { "blades": 2, "mystics": 1 },
-      "renown": 2,
+      "renown": 3,
       "abilities": [
         { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "beast", "helpers": { "mystics": 1 } }] }
       ]
@@ -104,11 +99,11 @@
       "artwork": "artwork/unarmed-troll.png",
       "name": "Unarmed Troll",
       "theme": "beast",
-      "quantity": 2,
+      "quantity": 1,
       "action": "recruit",
       "helpers": { "blades": 1 },
       "cost": { "blades": 3, "mystics": 2 },
-      "renown": 8,
+      "renown": 7,
       "abilities": [
         { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 3, "keep": 2 }] }
       ]
@@ -121,27 +116,11 @@
       "theme": "beast",
       "quantity": 2,
       "action": "hunt",
-      "helpers": { "blades": 1 },
+      "helpers": { "mystics": 1 },
       "cost": { "blades": 2 },
-      "renown": 0,
+      "renown": 1,
       "abilities": [
         { "trigger": { "event": "hunt_fully_paid" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 1 }] }
-      ]
-    },
-    {
-      "id": "serpent-ferret",
-      "check_number": 2,
-      "artwork": "artwork/serpent-ferret.png",
-      "name": "Serpent Ferret",
-      "theme": "beast",
-      "quantity": 2,
-      "action": "hunt",
-      "helpers": { "mystics": 2 },
-      "cost": { "blades": 2, "mystics": 1 },
-      "renown": 3,
-      "abilities": [
-        { "trigger": { "event": "hunt_preparation" }, "effects": [{ "kind": "peek", "source": "deck", "amount": 1 }] },
-        { "trigger": { "event": "hunt_preparation" }, "optional": true, "cost": [{ "kind": "move", "target": { "zone": "hand" }, "to": "discard" }], "effects": [{ "kind": "flee" }] }
       ]
     },
     {
@@ -154,7 +133,7 @@
       "action": "recruit",
       "helpers": { "mystics": 1 },
       "cost": { "blades": 2, "mystics": 3 },
-      "renown": 8,
+      "renown": 7,
       "abilities": [
         { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_boast" }] }
       ]
@@ -169,7 +148,7 @@
       "action": "boast",
       "helpers": { "mystics": 1 },
       "cost": { "blades": 1, "mystics": 1 },
-      "renown": 2,
+      "renown": 3,
       "abilities": [
         { "trigger": { "event": "hunt_check", "family": "beast" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
       ]
@@ -182,7 +161,7 @@
       "theme": "deepkin",
       "quantity": 1,
       "action": "recruit",
-      "helpers": { "mystics": 2 },
+      "helpers": { "blades": 2 },
       "cost": { "mystics": 1 },
       "renown": 0,
       "abilities": [
@@ -199,7 +178,7 @@
       "action": "recruit",
       "helpers": { "blades": 2 },
       "cost": { "blades": 2, "mystics": 2 },
-      "renown": 5,
+      "renown": 6,
       "abilities": [
         { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_recruit" }] }
       ]
@@ -244,7 +223,7 @@
       "action": "recruit",
       "helpers": { "blades": 1 },
       "cost": { "blades": 2, "mystics": 1 },
-      "renown": 1,
+      "renown": 2,
       "abilities": [
         { "trigger": { "event": "recruit" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 1 }] }
       ]
@@ -255,11 +234,11 @@
       "artwork": "artwork/ash-cicada.png",
       "name": "Ash Cicada",
       "theme": "beast",
-      "quantity": 1,
+      "quantity": 2,
       "action": "boast",
       "helpers": { "blades": 1 },
       "cost": { "blades": 1, "mystics": 2 },
-      "renown": 1,
+      "renown": 2,
       "abilities": [
         { "trigger": { "event": "hunt_fully_paid" }, "effects": [{ "kind": "draw", "source": "deck", "per": { "zone": "fulfilled_contracts", "unique": "theme" } }] }
       ]
@@ -304,7 +283,7 @@
       "action": "hunt",
       "helpers": { "mystics": 2 },
       "cost": { "blades": 1, "mystics": 1 },
-      "renown": 1,
+      "renown": 2,
       "abilities": [
         { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "deepkin", "helpers": { "blades": 1 } }] }
       ]
@@ -315,11 +294,11 @@
       "artwork": "artwork/hollow-faced-cicada.png",
       "name": "Hollow Cicada",
       "theme": "aberration",
-      "quantity": 1,
+      "quantity": 2,
       "action": "hunt",
       "helpers": { "mystics": 1 },
       "cost": { "blades": 2, "mystics": 2 },
-      "renown": 4,
+      "renown": 3,
       "abilities": [
         { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "aberration", "amount": 1 }] }
       ]
@@ -349,7 +328,7 @@
       "action": "hunt",
       "helpers": { "blades": 2 },
       "cost": { "blades": 2, "mystics": 1 },
-      "renown": 2,
+      "renown": 1,
       "abilities": [
         { "persistent": true, "effects": [{ "kind": "hunt_discount", "per": { "zone": "fulfilled_contracts", "theme": "beast" }, "group_size": 2, "helpers": { "blades": 1 } }] }
       ]
@@ -364,7 +343,7 @@
       "action": "hunt",
       "helpers": { "mystics": 1 },
       "cost": { "blades": 3, "mystics": 3 },
-      "renown": 8,
+      "renown": 7,
       "abilities": [
         { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "beast", "amount": 1 }] }
       ]
@@ -376,10 +355,10 @@
       "name": "Deep Worm",
       "theme": "aberration",
       "quantity": 2,
-      "action": "boast",
+      "action": "recruit",
       "helpers": { "blades": 1 },
       "cost": { "blades": 3, "mystics": 3 },
-      "renown": 8,
+      "renown": 7,
       "abilities": [
         { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "deepkin", "amount": 1 }] }
       ]
@@ -391,7 +370,7 @@
       "name": "Root Worm",
       "theme": "aberration",
       "quantity": 2,
-      "action": "boast",
+      "action": "recruit",
       "helpers": { "blades": 1 },
       "cost": { "blades": 1, "mystics": 3 },
       "renown": 6,
@@ -409,7 +388,7 @@
       "action": "recruit",
       "helpers": { "mystics": 2 },
       "cost": { "mystics": 1 },
-      "renown": 1,
+      "renown": 2,
       "abilities": [
         { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
       ]
@@ -439,7 +418,7 @@
       "action": "recruit",
       "helpers": { "mystics": 2 },
       "cost": { "blades": 1, "mystics": 1 },
-      "renown": 2,
+      "renown": 3,
       "abilities": [
         { "trigger": { "event": "hunt_check", "family": "aberration" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
       ]
@@ -454,7 +433,7 @@
       "action": "hunt",
       "helpers": { "blades": 1 },
       "cost": { "blades": 1, "mystics": 2 },
-      "renown": 2,
+      "renown": 3,
       "abilities": [
         { "trigger": { "event": "hunt_risky_success" }, "effects": [{ "kind": "draw", "source": "deck", "per": { "zone": "fulfilled_contracts", "theme": "aberration" } }] }
       ]
@@ -484,7 +463,7 @@
       "action": "boast",
       "helpers": { "mystics": 1 },
       "cost": { "blades": 1, "mystics": 1 },
-      "renown": 0,
+      "renown": 1,
       "abilities": [
         {
           "trigger": { "event": "boast" },
