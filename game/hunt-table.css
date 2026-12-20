@@ -267,6 +267,13 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-hand .inn-row { margin:23px var(--edge) 0; justify-content:center; }
 .tablet .inn-hand .inn-row { margin-top:32px; }
 .inn-face[data-tab],.grumholt-table .target,.inn-face:hover,.inn-group:enabled:hover .inn-token { outline:2px solid white; outline-offset:2px; border-radius:6px; }
+@media (prefers-reduced-motion:no-preference) {
+    .inn-company.target { animation:inn-company-loss-pulse 1.25s ease-in-out infinite; }
+}
+@keyframes inn-company-loss-pulse {
+    0%,100% { outline-color:rgba(255,255,255,.45); box-shadow:0 0 0 0 #ffffff00; }
+    50% { outline-color:white; box-shadow:0 0 0 5px #ffffff38; }
+}
 .inn-face[data-tab]::before { content:attr(data-tab); position:absolute; left:50%; transform:translateX(-50%); top:-13px; text-transform:uppercase; color:white; background:#111; font:bold 11px/19px "DM Sans"; letter-spacing:.8px; width:78px; border:1px solid white; border-radius:3px; }
 .inn-check-slot { position:absolute; left:calc(var(--boundary) / 2 - 46px); top:274px; height:118px; width:92px; pointer-events:none; }
 .inn-destination { outline:3px dashed white !important; outline-offset:1px !important; }
