@@ -223,6 +223,8 @@
     flex: 1;
     border-top: 1px solid var(--hunt-rule);
 }
+.hunt-trophy-title { display: inline-flex; align-items: center; gap: calc(.6 * var(--hunt-unit)); }
+.hunt-trophy .hunt-trophy-title .icon { width: 1.15em; height: 1.15em; flex: none; }
 .hunt-trophy p {
     margin: calc(.55 * var(--hunt-unit)) 0 0;
     font: 400 calc(3.528 * var(--hunt-unit))/1.25 "Alegreya", "Source Serif 4 Caption", Georgia, serif;
