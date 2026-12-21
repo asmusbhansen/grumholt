@@ -160,11 +160,11 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    width: calc(3.55 * var(--hunt-unit));
-    height: calc(3.55 * var(--hunt-unit));
+    width: calc(5.325 * var(--hunt-unit));
+    height: calc(5.325 * var(--hunt-unit));
     border: calc(.25 * var(--hunt-unit)) solid currentColor;
     border-radius: 50%;
-    font: bold calc(2.85 * var(--hunt-unit))/1 "Alegreya", Georgia, serif;
+    font: bold calc(4.275 * var(--hunt-unit))/1 "Alegreya", Georgia, serif;
     font-variant-numeric: lining-nums tabular-nums;
 }
 .hunt-label {
