@@ -12,7 +12,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 1,
       "abilities": [
-        { "trigger": { "event": "recruit" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "blades": 1 } }] }
+        {"trigger": {"event": "recruit", "phase": "after"}, "optional": true, "effects": [{"kind": "stock", "source": "hand", "helper_type": "blades"}]}
       ]
     },
     {
@@ -27,7 +27,7 @@
       "cost": { "blades": 1 },
       "renown": 1,
       "abilities": [
-        { "trigger": { "event": "hunt_failed" }, "optional": true, "cost": [{ "kind": "move", "target": { "zone": "hand" }, "to": "discard" }], "effects": [{ "kind": "reduce_company_loss", "amount": 1 }] }
+        {"trigger": {"event": "hunt", "phase": "loss", "outcome": "failure"}, "optional": true, "cost": [{"kind": "move", "target": {"zone": "hand"}, "to": "discard"}], "effects": [{"kind": "reduce_company_loss", "amount": 1}]}
       ]
     },
     {
@@ -42,7 +42,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 3,
       "abilities": [
-        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "mystics": 1 } }] }
+        {"trigger": {"event": "boast", "phase": "after"}, "optional": true, "effects": [{"kind": "stock", "source": "hand", "helper_type": "mystics"}]}
       ]
     },
     {
@@ -57,11 +57,8 @@
       "cost": { "blades": 3, "mystics": 3 },
       "renown": 5,
       "abilities": [
-          {
-            "trigger": { "event": "game_end" },
-            "effects": [{ "kind": "renown_per_family_triplet", "amount": 3 }]
-          }
-        ]
+        {"trigger": {"event": "game_end", "phase": "after"}, "effects": [{"kind": "gain_renown", "amount": 3, "per": {"kind": "sets", "target": {"zone": "fulfilled_contracts"}, "group_by": "theme", "requirements": {"beast": 1, "deepkin": 1, "aberration": 1}}}]}
+      ]
     },
     {
       "id": "salamander",
@@ -75,7 +72,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 2,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "beast", "helpers": { "blades": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost", "theme": "beast"}, "effects": [{"kind": "discount", "helper_type": "blades", "amount": 1}]}
       ]
     },
     {
@@ -90,7 +87,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 3,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "beast", "helpers": { "mystics": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost", "theme": "beast"}, "effects": [{"kind": "discount", "helper_type": "mystics", "amount": 1}]}
       ]
     },
     {
@@ -105,7 +102,7 @@
       "cost": { "blades": 3, "mystics": 2 },
       "renown": 7,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 3, "keep": 2 }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "effects": [{"kind": "draw", "amount": 3, "source": "deck", "keep": 2}]}
       ]
     },
     {
@@ -120,7 +117,7 @@
       "cost": { "blades": 2 },
       "renown": 1,
       "abilities": [
-        { "trigger": { "event": "hunt_fully_paid" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 1 }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "payment": "fully_paid"}, "optional": true, "effects": [{"kind": "stock", "amount": 1, "source": "hand"}]}
       ]
     },
     {
@@ -135,7 +132,7 @@
       "cost": { "blades": 2, "mystics": 3 },
       "renown": 7,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_boast" }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "optional": true, "effects": [{"kind": "bonus_action", "action": "boast"}]}
       ]
     },
     {
@@ -150,7 +147,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 3,
       "abilities": [
-        { "trigger": { "event": "hunt_check", "family": "beast" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
+        {"trigger": {"event": "hunt", "phase": "check", "payment": "risky", "theme": "beast"}, "conditions": [{"measure": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "beast"}}, "at_least": 2}], "effects": [{"kind": "saving_draw"}]}
       ]
     },
     {
@@ -165,7 +162,7 @@
       "cost": { "mystics": 1 },
       "renown": 0,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "aberration", "helpers": { "mystics": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost", "theme": "aberration"}, "effects": [{"kind": "discount", "helper_type": "mystics", "amount": 1}]}
       ]
     },
     {
@@ -180,7 +177,7 @@
       "cost": { "blades": 2, "mystics": 2 },
       "renown": 6,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_recruit" }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "optional": true, "effects": [{"kind": "bonus_action", "action": "recruit"}]}
       ]
     },
     {
@@ -195,7 +192,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 2,
       "abilities": [
-        { "trigger": { "event": "boast" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "helpers": { "blades": 1 }, "per": { "zone": "fulfilled_contracts", "theme": "deepkin" } }] }
+        {"trigger": {"event": "boast", "phase": "after"}, "optional": true, "effects": [{"kind": "stock", "source": "hand", "helper_type": "blades", "per": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "deepkin"}}}]}
       ]
     },
     {
@@ -210,7 +207,7 @@
       "cost": { "blades": 2, "mystics": 2 },
       "renown": 6,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "effects": [{"kind": "draw", "amount": 2, "source": "deck"}]}
       ]
     },
     {
@@ -225,7 +222,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 2,
       "abilities": [
-        { "trigger": { "event": "recruit" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 1 }] }
+        {"trigger": {"event": "recruit", "phase": "after"}, "effects": [{"kind": "draw", "amount": 1, "source": "deck"}]}
       ]
     },
     {
@@ -240,7 +237,7 @@
       "cost": { "blades": 1, "mystics": 2 },
       "renown": 2,
       "abilities": [
-        { "trigger": { "event": "hunt_fully_paid" }, "effects": [{ "kind": "draw", "source": "deck", "per": { "zone": "fulfilled_contracts", "unique": "theme" } }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "payment": "fully_paid"}, "effects": [{"kind": "draw", "source": "deck", "per": {"kind": "distinct", "target": {"zone": "fulfilled_contracts"}, "group_by": "theme"}}]}
       ]
     },
     {
@@ -255,7 +252,7 @@
       "cost": { "blades": 2, "mystics": 3 },
       "renown": 7,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "bonus_hunt", "source": "deck", "discount": { "blades": 1, "mystics": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "optional": true, "effects": [{"kind": "bonus_action", "source": "deck", "discount": {"blades": 1, "mystics": 1}, "action": "hunt"}]}
       ]
     },
     {
@@ -270,7 +267,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 1,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "aberration", "helpers": { "blades": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost", "theme": "aberration"}, "effects": [{"kind": "discount", "helper_type": "blades", "amount": 1}]}
       ]
     },
     {
@@ -285,7 +282,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 2,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "deepkin", "helpers": { "blades": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost", "theme": "deepkin"}, "effects": [{"kind": "discount", "helper_type": "blades", "amount": 1}]}
       ]
     },
     {
@@ -300,7 +297,7 @@
       "cost": { "blades": 2, "mystics": 2 },
       "renown": 3,
       "abilities": [
-        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "aberration", "amount": 1 }] }
+        {"trigger": {"event": "game_end", "phase": "after"}, "effects": [{"kind": "gain_renown", "amount": 1, "per": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "aberration", "exclude_self": true}}}]}
       ]
     },
     {
@@ -315,7 +312,7 @@
       "cost": { "blades": 1 },
       "renown": 0,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "family": "deepkin", "helpers": { "mystics": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost", "theme": "deepkin"}, "effects": [{"kind": "discount", "helper_type": "mystics", "amount": 1}]}
       ]
     },
     {
@@ -330,7 +327,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 1,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "per": { "zone": "fulfilled_contracts", "theme": "beast" }, "group_size": 2, "helpers": { "blades": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost"}, "effects": [{"kind": "discount", "helper_type": "blades", "amount": 1, "per": {"kind": "sets", "target": {"zone": "fulfilled_contracts"}, "group_by": "theme", "requirements": {"beast": 2}}}]}
       ]
     },
     {
@@ -345,7 +342,7 @@
       "cost": { "blades": 3, "mystics": 3 },
       "renown": 7,
       "abilities": [
-        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "beast", "amount": 1 }] }
+        {"trigger": {"event": "game_end", "phase": "after"}, "effects": [{"kind": "gain_renown", "amount": 1, "per": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "beast", "exclude_self": true}}}]}
       ]
     },
     {
@@ -360,7 +357,7 @@
       "cost": { "blades": 3, "mystics": 3 },
       "renown": 7,
       "abilities": [
-        { "trigger": { "event": "game_end" }, "effects": [{ "kind": "renown_per_other_family_trophy", "family": "deepkin", "amount": 1 }] }
+        {"trigger": {"event": "game_end", "phase": "after"}, "effects": [{"kind": "gain_renown", "amount": 1, "per": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "deepkin", "exclude_self": true}}}]}
       ]
     },
     {
@@ -375,7 +372,7 @@
       "cost": { "blades": 1, "mystics": 3 },
       "renown": 6,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "optional": true, "effects": [{ "kind": "stock", "source": "hand", "amount": 2 }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "optional": true, "effects": [{"kind": "stock", "amount": 2, "source": "hand"}]}
       ]
     },
     {
@@ -390,7 +387,7 @@
       "cost": { "mystics": 1 },
       "renown": 2,
       "abilities": [
-        { "trigger": { "event": "self_hunt_success" }, "effects": [{ "kind": "draw", "source": "deck", "amount": 2 }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "scope": "self"}, "effects": [{"kind": "draw", "amount": 2, "source": "deck"}]}
       ]
     },
     {
@@ -405,7 +402,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 2,
       "abilities": [
-        { "trigger": { "event": "hunt_failed" }, "effects": [{ "kind": "keep_hunt_action", "source": "discard" }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "failure"}, "effects": [{"kind": "recover_action"}]}
       ]
     },
     {
@@ -420,7 +417,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 3,
       "abilities": [
-        { "trigger": { "event": "hunt_check", "family": "aberration" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
+        {"trigger": {"event": "hunt", "phase": "check", "payment": "risky", "theme": "aberration"}, "conditions": [{"measure": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "aberration"}}, "at_least": 2}], "effects": [{"kind": "saving_draw"}]}
       ]
     },
     {
@@ -435,7 +432,7 @@
       "cost": { "blades": 1, "mystics": 2 },
       "renown": 3,
       "abilities": [
-        { "trigger": { "event": "hunt_risky_success" }, "effects": [{ "kind": "draw", "source": "deck", "per": { "zone": "fulfilled_contracts", "theme": "aberration" } }] }
+        {"trigger": {"event": "hunt", "phase": "after", "outcome": "success", "payment": "risky"}, "effects": [{"kind": "draw", "source": "deck", "per": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "aberration"}}}]}
       ]
     },
     {
@@ -450,7 +447,7 @@
       "cost": { "mystics": 1 },
       "renown": 1,
       "abilities": [
-        { "trigger": { "event": "hunt_check", "family": "deepkin" }, "condition": { "target": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "at_least": 2 }, "effects": [{ "kind": "saving_draw" }] }
+        {"trigger": {"event": "hunt", "phase": "check", "payment": "risky", "theme": "deepkin"}, "conditions": [{"measure": {"kind": "count", "target": {"zone": "fulfilled_contracts", "theme": "deepkin"}}, "at_least": 2}], "effects": [{"kind": "saving_draw"}]}
       ]
     },
     {
@@ -465,16 +462,7 @@
       "cost": { "blades": 1, "mystics": 1 },
       "renown": 1,
       "abilities": [
-        {
-          "trigger": { "event": "boast" },
-          "optional": true,
-          "conditions": [
-            { "target": { "zone": "fulfilled_contracts", "theme": "beast" }, "at_least": 1 },
-            { "target": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "at_least": 1 },
-            { "target": { "zone": "fulfilled_contracts", "theme": "aberration" }, "at_least": 1 }
-          ],
-          "effects": [{ "kind": "stock", "source": "hand", "helpers": { "mystics": 1 }, "amount": 2 }]
-        }
+        {"trigger": {"event": "boast", "phase": "after"}, "optional": true, "conditions": [{"measure": {"kind": "sets", "target": {"zone": "fulfilled_contracts"}, "group_by": "theme", "requirements": {"beast": 1, "deepkin": 1, "aberration": 1}}, "at_least": 1}], "effects": [{"kind": "stock", "amount": 2, "source": "hand", "helper_type": "mystics"}]}
       ]
     },
     {
@@ -489,7 +477,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 1,
       "abilities": [
-        { "persistent": true, "effects": [{ "kind": "hunt_discount", "per": { "zone": "fulfilled_contracts", "theme": "deepkin" }, "group_size": 2, "helpers": { "mystics": 1 } }] }
+        {"trigger": {"event": "hunt", "phase": "cost"}, "effects": [{"kind": "discount", "helper_type": "mystics", "amount": 1, "per": {"kind": "sets", "target": {"zone": "fulfilled_contracts"}, "group_by": "theme", "requirements": {"deepkin": 2}}}]}
       ]
     }
   ]
