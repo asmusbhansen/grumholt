@@ -49,7 +49,7 @@
     box-shadow: 0 1px 2px #26272230, 0 12px 30px #26272219;
     font: calc(3.528 * var(--hunt-unit))/1.3 system-ui, sans-serif;
 }
-.catalogue > .hunt-card { top: calc(2 * var(--hunt-unit)); }
+.catalogue > .hunt-card, .catalogue > .sheet-cell > .hunt-card { top: calc(2 * var(--hunt-unit)); }
 .print-preview > .print-sheet { top: calc(2 * var(--unit)); }
 .hunt-card.hunt-card-back {
     --hunt-back-field: #20211e;
@@ -243,7 +243,7 @@
 .hunt-reference h2 { font-size: calc(5.5 * var(--hunt-unit)); }
 .hunt-reference p + p { margin-top: calc(.5 * var(--hunt-unit)); }
 .hunt-reference .icon { vertical-align: -.15em; }
-.sheet-cell .hunt-card {
+.sheet-grid .sheet-cell .hunt-card {
     --hunt-unit: var(--unit);
     width: 100%;
     height: 100%;
