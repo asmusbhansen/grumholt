@@ -42,7 +42,7 @@
       "cost": { "blades": 2, "mystics": 1 },
       "renown": 3,
       "abilities": [
-        {"trigger": {"event": "boast", "phase": "after"}, "optional": true, "effects": [{"kind": "stock", "source": "hand", "helper_type": "mystics"}]}
+        {"trigger": {"event": "recruit", "phase": "after"}, "optional": true, "effects": [{"kind": "stock", "source": "hand", "helper_type": "mystics"}]}
       ]
     },
     {
