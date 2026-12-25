@@ -68,8 +68,8 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
     display:flex; align-items:center;
     width:var(--boundary); padding-inline:var(--edge);
 }
-.inn-mast { height:66px; color:#ccc; gap:8px; white-space:nowrap; }
-.inn-mast h1 { font-size:29px; color:var(--gh-card); }
+.inn-mast { height:66px; color:#ccc; gap:6px; white-space:nowrap; }
+.inn-mast h1 { font-size:28px; color:var(--gh-card); }
 .inn-mast button { font-size:14px; }
 .inn-mast button:not(.inn-menu) { padding-inline:5px; flex:none; }
 .inn-mast:has(.inn-debug) { gap:3px; }
@@ -78,17 +78,26 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-mast:has(.inn-debug) .inn-view { width:132px; }
 .tablet .inn-mast button:not(.inn-menu) { font-size:13px; padding-inline:4px; }
 .inn-mast .inn-menu { background:transparent; color:#ccc; font-size:22px; width:44px; flex:none; }
-.inn-mast > span { min-width:85px; text-align:center; }
+.inn-mast .inn-logs-button {
+    display:flex; align-items:center; justify-content:center; gap:5px; margin-left:auto;
+    color:var(--gh-card); background:transparent; font-weight:bold; min-width:64px;
+    box-shadow:inset 0 0 0 1px #797979;
+}
+.inn-logs-button svg { width:19px; height:19px; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; }
+.inn-mast .inn-logs-button:hover, .inn-mast .inn-menu:hover { background:#484848; }
+.tablet .inn-mast .inn-logs-button { min-width:44px; }
+.tablet .inn-logs-button svg { display:none; }
+.inn-mast > span { min-width:74px; text-align:center; }
 .inn-mast > span:last-child { width:var(--card-width); flex:none; }
 .inn-mast b { font-size:17px; color:var(--gh-card); margin-left:4px; }
 .tablet .inn-mast { gap:4px; }
-.tablet .inn-mast h1 { font-size:22px; }
+.tablet .inn-mast h1 { font-size:20px; }
 .tablet .inn-mast:has(.inn-debug) { gap:2px; font-size:14px; }
 .tablet .inn-mast:has(.inn-debug) h1 { font-size:16px; }
 .tablet .inn-mast:has(.inn-debug) > span { min-width:56px; }
 .tablet .inn-mast:has(.inn-debug) b { font-size:14px; margin-left:1px; }
 .inn-view {
-    position:relative; flex:none; width:150px; height:46px; margin-right:auto;
+    position:relative; flex:none; width:140px; height:46px;
     display:grid; grid-template-columns:1fr 1fr; place-items:center;
     box-sizing:border-box; padding-inline:3px;
     border-radius:24px; background:var(--gh-ink); box-shadow:inset 0 0 0 1px #777;
@@ -103,12 +112,12 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-view[data-effects=no] span:first-child,.inn-view[data-effects=yes] span:nth-child(2) { color:var(--gh-ink); }
 .inn-view input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; touch-action:none; }
 .inn-view:has(:focus-visible) { outline:2px solid white; outline-offset:2px; }
-.tablet .inn-view { width:128px; font-size:14px; }
+.tablet .inn-view { width:122px; font-size:14px; }
 .tablet .inn-mast:has(.inn-debug) .inn-view { width:116px; font-size:13px; }
 @media (prefers-reduced-motion:no-preference) {
     .inn-view::before { transition:transform 150ms ease-out; }
 }
-.tablet .inn-mast > span { min-width:70px; }
+.tablet .inn-mast > span { min-width:64px; }
 .tablet .inn-mast button { padding-inline:6px; }
 .inn-market { position:absolute; top:69px; height:189px; justify-content:space-between; }
 .inn-row { display:flex; align-items:center; gap:var(--card-gap); }
@@ -308,8 +317,6 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 @keyframes inn-enlarge { from { transform: scale(calc(.87 * var(--zoom-scale, 1.25))); } }
 @media (prefers-reduced-motion: reduce) { .inn-zoom.inn-positioned .hunt-card { animation: none; } }
 
-.inn-log { overflow: auto; max-height: 60dvh; }
-.inn-log li { padding: 8px; border-bottom: 1px solid #aaa; }
 .inn-dialog {
     width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
     background: var(--gh-choice); color: var(--gh-ink); border: 1px solid #999;
@@ -318,6 +325,20 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-dialog::backdrop { background: #0009; }
 .inn-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .inn-dialog p, .inn-dialog details, .inn-dialog .inn-controls { margin: 10px 0; }
+.inn-log-dialog[open] { display:flex; flex-direction:column; gap:12px; }
+.inn-log-dialog h2 small { margin-left:10px; font:15px "DM Sans"; color:var(--gh-paper-muted); }
+.inn-log-scroll {
+    overflow-y:auto; overscroll-behavior:contain; max-height:60dvh; user-select:text;
+    line-height:1.4; background:var(--gh-card); border-radius:5px;
+}
+.inn-log-scroll > p { padding:12px 16px; }
+.inn-log { margin:0; padding:0; list-style:none; }
+.inn-log li { display:grid; grid-template-columns:74px 1fr; gap:8px; padding:12px 16px; }
+.inn-log li + li { border-top:1px solid #d6d3c9; }
+.inn-log li > strong { color:var(--gh-beast); font-size:15px; }
+.inn-log li p, .inn-log-plan p { margin:3px 0 0; font-size:15px; color:var(--gh-paper-muted); }
+.inn-log-plan { padding:12px 16px; background:#e2eadc; border-left:4px solid var(--gh-beast); }
+.inn-log-plan h3 { font-size:21px; }
 .inn-trophy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-block: 8px; }
 .inn-trophy-grid article { background: var(--gh-card); padding: 8px; border-top: 3px solid var(--gh-ink); }
 .inn-trophy-grid h3 { font: 700 19px Alegreya, Georgia, serif; }
@@ -329,7 +350,17 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-compact-footer > .icon { width:23px; margin-left:calc(22% - 11.5px); }
 
 .inn-cost p small { position:absolute; top:100%; font-size:11px; }
-.inn-trophy-row:is([data-toast],[data-reward]) { background:#d8e2d4; box-shadow:inset 3px 0 #52643a; }
+.inn-trophy-row:is([data-toast],[data-reward]) {
+    --accent:#4b6d38;
+    background:#d6e8cd;
+    box-shadow:-5px 0 var(--accent);
+}
+.inn-trophy-row:is([data-trigger=SavingDraw],[data-trigger=OnFailure],[data-trigger=BeforeCheck]) {
+    --accent:#996020;
+    background:#f7e4bf;
+}
+.inn-trophy-row[data-trigger] .inn-trophy-detail { border-left:3px solid var(--accent); }
+.inn-trigger-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
 
 .inn-decision.paper:has(.inn-held:not(:empty)) .inn-decision-copy p { display:none; }
@@ -429,14 +460,6 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-hunt-info .icon { width:1.04em; height:1.04em; vertical-align:-.14em; }
 .inn-after { margin-top:6px; font-size:16px; font-weight:bold; }
 .inn-after .icon { width:1.1em; height:1.1em; vertical-align:-.17em; }
-.inn-updates:not(:empty) {
-    background:var(--gh-card); color:var(--gh-ink); padding:10px 14px;
-    margin:0 -21px; border-left:5px solid var(--gh-beast); border-bottom:1px solid #bbb;
-    font:15px/1.3 "DM Sans", sans-serif;
-}
-.inn-updates p + p { margin-top:5px; }
-.inn-win-preview strong { color:#39542e; margin-right:4px; }
-.tablet .inn-updates:not(:empty) { margin:0 -14px; font-size:14px; }
 .tablet .inn-decision-copy .inn-plan-note { font-size:13px; }
 .inn-face[data-planning] .inn-risk { line-height:1.08; white-space:pre-line; }
 .tablet .inn-after { font-size:14px; }

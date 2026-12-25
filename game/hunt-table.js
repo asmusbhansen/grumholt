@@ -265,7 +265,10 @@ export function settle(board,moves,revision,opening) {
 }
 const attached = new WeakMap();
 
-export function openMenu(dialog) { dialog.showModal(); }
+export function openMenu(dialog) {
+    dialog.showModal();
+    dialog.querySelector('.inn-log-scroll')?.scrollTo(0, 0);
+}
 export function closeMenu(dialog) { dialog.close(); }
 
 export function restoreFocus(board, id) {
