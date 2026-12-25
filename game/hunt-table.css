@@ -136,10 +136,10 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-identity strong { font-size:19px; white-space:nowrap; justify-self:center; }
 .tablet .inn-identity strong { font-size:16px; }
 .tablet .inn-identity small { font-size:10px; }
-.inn-compact-effect { flex:1; display:grid; align-items:center; font:14px/1.2 "DM Sans"; text-align:center; text-wrap:balance; }
+.inn-compact-effect { flex:1; display:grid; align-items:center; font:14px/1.15 "DM Sans"; text-align:center; text-wrap:balance; }
 .inn-compact-effect strong { display:block; margin-bottom:5px; }
 .inn-compact-effect .icon { width:1.08em; height:1.08em; vertical-align:-.15em; }
-.tablet .inn-compact-effect { font-size:12px; }
+.tablet .inn-compact-effect { margin-inline:-5px; font-size:12px; line-height:1.08; }
 .tablet .inn-compact-effect strong { margin-bottom:3px; }
 .inn-compact-effect + .inn-compact-art,[data-area=discard] .inn-compact-effect { display:none; }
 [data-area=discard] .inn-compact-art { display:block; }
@@ -196,11 +196,11 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-committed > div:has(:nth-child(4)) { gap:2px; }
 .inn-committed > div:has(:nth-child(4)) .inn-token { width:41px; font-size:15px; }
 .inn-committed > div:has(:nth-child(6)) .inn-token { width:31px; font-size:12px; }
-.inn-committed > span { display:block; margin-top:7px; color:#444; font-size:15px; }
+.inn-committed > span { display:block; color:#444; font-size:14px; padding-inline:8px; text-wrap:balance; }
 .inn-committed button,.inn-held button:has(.inn-token) { padding:0; background:none; }
 .inn-token { display:flex; align-items:center; justify-content:center; width:59px; height:39px; background:var(--gh-selected); color:var(--gh-ink); border:1px solid; border-radius:4px; font-size:18px; }
 .inn-outcome { display:block; font-size:17px; }
-.inn-outcome p { margin:7px 0 10px; font-size:15px; }
+.inn-outcome p { margin:4px 6px; font-size:15px; }
 .inn-outcome .inn-primary { width:175px; margin-left:10px; }
 .tablet .inn-outcome :is(h3,p) { font-size:15px; }
 .tablet .inn-outcome button { min-width:0; width:auto; margin:0; padding:4px 8px; font-size:15px; }
@@ -329,8 +329,6 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-compact-footer > .icon { width:23px; margin-left:calc(22% - 11.5px); }
 
 .inn-cost p small { position:absolute; top:100%; font-size:11px; }
-.inn-commit-hint { display:inline-block; width:175px; }
-.tablet .inn-commit-hint { width:auto; font-size:14px; }
 .inn-trophy-row:is([data-toast],[data-reward]) { background:#d8e2d4; box-shadow:inset 3px 0 #52643a; }
 
 
@@ -415,6 +413,9 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-controls .inn-plan { border:1px solid #999; background:transparent; color:inherit; font-size:15px; }
 .inn-controls .inn-plan[aria-pressed=true] { color:#222; background:#fbf8ef; }
 .inn-decision-copy .inn-plan-note { font-size:14px; margin-top:5px; }
+.inn-decision-copy .inn-warning { font-weight:bold; margin-top:3px; }
+.inn-decision-copy:has(.inn-warning) p { margin-top:2px; font-size:14px; }
+.inn-decision-copy:has(.inn-warning) h2 { font-size:22px; }
 .inn-risk {
     position:absolute; left:0; top:calc(100% + 2px); width:100%;
     font:bold 13px/19px "DM Sans"; color:#fff;
@@ -428,9 +429,16 @@ body:has(.grumholt-table) { background: #343434; overflow: hidden; }
 .inn-hunt-info .icon { width:1.04em; height:1.04em; vertical-align:-.14em; }
 .inn-after { margin-top:6px; font-size:16px; font-weight:bold; }
 .inn-after .icon { width:1.1em; height:1.1em; vertical-align:-.17em; }
-.inn-outcome:has(.inn-win-preview) p { margin:3px 0; }
-.inn-win-preview { margin:0 0 5px; font:bold 14px/17px "DM Sans"; color:#39542e; }
-.tablet .inn-win-preview,.tablet .inn-decision-copy .inn-plan-note { font-size:13px; }
+.inn-updates:not(:empty) {
+    background:var(--gh-card); color:var(--gh-ink); padding:10px 14px;
+    margin:0 -21px; border-left:5px solid var(--gh-beast); border-bottom:1px solid #bbb;
+    font:15px/1.3 "DM Sans", sans-serif;
+}
+.inn-updates p + p { margin-top:5px; }
+.inn-win-preview strong { color:#39542e; margin-right:4px; }
+.tablet .inn-updates:not(:empty) { margin:0 -14px; font-size:14px; }
+.tablet .inn-decision-copy .inn-plan-note { font-size:13px; }
+.inn-face[data-planning] .inn-risk { line-height:1.08; white-space:pre-line; }
 .tablet .inn-after { font-size:14px; }
 .inn-recruit:has(.inn-after) p,.inn-toast p { margin-top:4px; }
 .inn-decision-copy:has(.inn-plan-note) p { margin-top:4px; }
