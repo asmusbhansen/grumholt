@@ -1,0 +1,255 @@
+.guide {
+    /* Match the paper, lettering and fine rules on the printed cards. */
+    --paper: #fbf8ef;
+    --ink: #262722;
+    --muted: #55554a;
+    --line: #a4a297;
+    --plate: #f0ecdf;
+    color: var(--ink);
+    font: 11pt/1.36 "Source Serif 4 Caption", Georgia, serif;
+}
+.guide-sheet {
+    position: relative;
+    margin: 8mm auto;
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--paper);
+    padding: 15mm 15mm 22mm;
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+}
+.guide-sheet > * { flex-shrink: 0; }
+.guide-running, .guide-tag, .guide-links, .guide-facts {
+    font: 700 9pt/1.25 Alegreya, Georgia, serif;
+    text-transform: uppercase;
+    color: var(--ink);
+    letter-spacing: .095em;
+}
+.guide-running, .guide-links, .guide-facts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2mm;
+}
+footer.guide-running {
+    position: absolute;
+    bottom: 9mm;
+    left: 15mm;
+    right: 15mm;
+    padding: 2.5mm 0 0;
+    font: 10pt/1.2 Alegreya, Georgia, serif;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--muted);
+}
+.guide :where(h1,h3,ol,dl,dd,p:not(.hunt-trophy p),h2:not(.hunt-title-row h2)) { margin: 0; }
+.guide h1, .guide h2:not(.hunt-title-row h2), .guide h3 {
+    font: bold 21pt/1.04 Alegreya, Georgia, serif;
+    color: var(--ink);
+}
+.guide a { color: var(--ink); text-decoration-color: var(--line); }
+.guide h1 { font-size: 47pt; letter-spacing: -.035em; }
+.guide h2.guide-heading { font-size: 32pt; margin-bottom: 2mm; }
+.guide h3 { font-size: 15pt; color: var(--ink); }
+.guide p + h3, .guide p + p { margin-top: 2.5mm; }
+.guide-sheet > p + p, .guide-sheet > h2 + p { margin-top: 0; }
+.guide :is(h2,h3) + p { margin-top: 1.4mm; }
+.guide-title { text-align: center; }
+.guide-title .guide-facts { justify-content: center; gap: 7mm; }
+.guide-lead { font: 15.5pt/1.22 Alegreya, Georgia, serif; text-align: center; color: var(--ink); }
+.guide-note { padding: 3mm 0; }
+.guide-bottom { margin-top: auto; }
+.guide-pair, .guide-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.guide-feature { grid-template-columns: 70mm 1fr; align-items: center; gap: 9mm; }
+.guide-feature .hunt-card { box-shadow: none; outline: 1px solid var(--line); border-radius: 3mm; }
+.guide ol { padding-left: 5mm; }
+.guide li { margin-top: 2.3mm; padding-left: 1mm; }
+.guide li::marker { font-weight: bold; color: var(--ink); }
+.guide-map { background: var(--plate); padding: 5mm 3mm; text-align: center; align-self: center; }
+.guide-map .guide-tag { font-size: 7.5pt; letter-spacing: .08em; }
+.guide-row, .guide-zones { display: flex; justify-content: center; gap: 1.5mm; margin-top: 2mm; }
+.guide-row > span { display: grid; place-items: center; width: 11mm; border: 1px solid var(--line); font: 7pt Georgia; }
+.guide-map { --mini-width: 11mm; }
+.guide-zones { --mini-width: 19mm; }
+.guide-map small { display: block; margin: 1mm 0 5mm; }
+.guide-zones { margin-top: 5mm; gap: 6mm; }
+.guide-slots { display: grid; grid-template-columns: repeat(3, 8mm); gap: 1mm; margin: 2mm auto 0; width: fit-content; }
+.guide-slots span { font: 8pt/8mm Georgia; border: 1px solid var(--line); }
+.guide-links { margin-top: 4mm; padding-top: 3mm; }
+.guide-action { display: grid; grid-template-columns: 10mm 1fr; gap: 4mm; padding-top: 3mm; }
+.guide-action > .icon { width: 9mm; height: 9mm; color: var(--ink); }
+.guide p:not(.hunt-trophy p) .icon { width: 1em; height: 1em; vertical-align: middle; }
+.guide-list { display: grid; grid-template-columns: 46mm 1fr; }
+.guide-list > * { padding: 2.2mm 0; }
+.guide-list dt { font-weight: bold; color: var(--ink); }
+.guide-pitch .guide-sheet { gap: 2.8mm; }
+.guide-mini { display: grid; grid-template-columns: 100%; place-items: center; gap: 1mm; width: var(--mini-width); }
+/* Reserve the turned card's footprint. The caption always reads upright. */
+.guide-mini-action, .guide-mini-company {
+    width: calc(var(--mini-width) * 1.4);
+    grid-template-rows: var(--mini-width);
+}
+.guide-mini-action .hunt-card { transform: rotate(90deg); }
+.guide-mini-company .hunt-card { transform: rotate(-90deg); }
+.guide-mini-action .hunt-edge-action, .guide-mini-company .hunt-edge-helpers {
+    background: var(--ink);
+    color: var(--paper);
+    width: auto;
+    padding-inline: calc(2 * var(--hunt-unit));
+    border-radius: var(--hunt-edge-width);
+}
+.guide-mini .hunt-card {
+    --hunt-unit: calc(var(--mini-width) / 63.5);
+    width: var(--mini-width);
+    height: calc(var(--mini-width) * 1.4);
+    border-radius: calc(3 * var(--hunt-unit));
+    outline: .2mm solid var(--line);
+    box-shadow: none;
+}
+.guide .guide-mini .hunt-back-title { font: bold calc(8 * var(--hunt-unit))/1 Alegreya, serif; color: var(--hunt-ink); }
+.guide-caption { color: var(--ink); font: bold 8.5pt/1.1 Alegreya, Georgia, serif; white-space: nowrap; }
+.guide-rules .guide-sheet { gap: 3mm; padding-top: 12mm; }
+.guide.guide-rules .guide-sheet h2:not(.hunt-title-row h2, .hunt-back-title) { font-size: 18pt; }
+.guide-rules .guide-lead { font: italic 12pt/1.3 Georgia, serif; }
+.guide-rules ol + p { margin-top: 2.5mm; }
+.guide-rules .guide-links { margin-top: auto; padding: 2mm 0 0; border-top: 1px solid var(--line); }
+.guide-rules .guide-map { padding-block: 4mm; }
+.guide-rules .guide-map small { margin-bottom: 3mm; }
+.guide-rules .guide-zones { --mini-width: 22mm; margin-top: 3mm; }
+.guide-example, .guide-orientations { background: var(--plate); padding: 4mm; }
+.guide-example > p, .guide-checks + p, .guide-tally > div > p { font-size: 10.5pt; }
+.guide-rules a { white-space: nowrap; }
+.guide-hand, .guide-sequence, .guide-orientations, .guide-orientations > div {
+    display: flex; align-items: center; justify-content: space-evenly; gap: 3mm;
+}
+.guide-hand { --mini-width: 22mm; }
+.guide-hand + p, .guide-sequence + p, .guide-recruitment + p { margin-top: 3mm; }
+.guide-recruitment, .guide-company {
+    display: flex; align-items: center; justify-content: space-evenly; gap: 2mm;
+}
+.guide-recruitment { --mini-width: 22mm; }
+.guide-company { border-inline: 1px solid var(--line); padding-inline: 5mm; }
+.guide-orientations { --mini-width: 26mm; gap: 6mm; }
+.guide-orientations > div { flex: 1; }
+.guide-orientations .guide-mini { flex: none; }
+.guide-orientations > div > p { font-size: 10pt; }
+.guide #turn { gap: 2.6mm; }
+#turn .guide-action { padding-top: 2mm; gap: 2mm; }
+#turn .guide-action > .icon { width: 7mm; height: 7mm; }
+.guide-anatomy { position: relative; margin-left: 3mm; width: 63.5mm; }
+.guide-pin {
+    display: grid; place-items: center; width: 5.3mm; height: 5.3mm;
+    position: absolute; background: var(--ink); color: var(--paper); border-radius: 50%;
+    font: bold 9pt/1 Arial, sans-serif;
+}
+.guide-pin::after { content: ""; height: .35mm; background: var(--ink); position: absolute; width: 3.8mm; left: 100%; }
+.pin-1, .pin-3, .pin-7 { left: -4mm; }
+.pin-2, .pin-5, .pin-6 { right: -4mm; }
+.pin-1, .pin-2 { top: 37.5mm; }
+.pin-3, .pin-6 { top: 12.4mm; }
+.pin-4 { top: 19mm; left: 29mm; }
+.pin-4::after { width: .35mm; height: 1.7mm; left: 50%; bottom: 100%; }
+.pin-5 { top: 5mm; }
+.pin-7 { top: 66mm; }
+:is(.pin-2,.pin-5,.pin-6)::after { left: auto; right: 100%; }
+.guide ol.guide-key { padding-left: 5mm; font-size: 10.4pt; }
+.guide-key li { margin-top: 1.8mm; }
+.guide-checks, .guide-chain, .guide-chain-cards, .pitch-row, .pitch-inn {
+    display: flex; align-items: center; justify-content: center; gap: 2mm;
+}
+.guide-checks { --mini-width: 26mm; justify-content: space-evenly; margin-bottom: 2mm; }
+.guide-checks .hunt-check {
+    transform: scale(2.9);
+    background: var(--paper);
+    border-width: .12mm;
+    z-index: 1;
+}
+#risk .guide-pair { margin-top: 4mm; }
+.guide-arrow { color: var(--ink); font: bold 15pt Georgia, serif; }
+.guide-chain { --mini-width: 24mm; gap: 5mm; background: var(--plate); padding: 3mm 4mm; }
+.guide-chain-cards { gap: 5mm; width: 74mm; flex: none; }
+.guide-chain > div > p { font-size: 10.5pt; }
+.guide-mini .hunt-back-illustration {
+    background: var(--hunt-back-art) center / contain no-repeat;
+    mask: none;
+    filter: invert(1);
+}
+.guide #reference { gap: 2.8mm; }
+.guide #reference .guide-action { padding-top: 1mm; }
+.guide #legend .guide-list { column-gap: 4mm; }
+.guide #legend .guide-list > * { padding-block: 1.6mm; }
+.guide #legend .guide-sequence { --mini-width: 25mm; }
+.guide-tally { display: grid; grid-template-columns: 90mm 1fr; gap: 6mm; align-items: center; }
+.guide-trophies { --mini-width: 25mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; justify-items: center; }
+.guide-trophies .guide-caption { font-size: 8pt; }
+.guide-trophies .guide-tag {
+    display: block; text-align: center; margin-top: .5mm;
+    color: var(--hunt-family); font-size: 7.5pt; letter-spacing: .04em;
+}
+.guide-sum { display: grid; grid-template-columns: 1fr auto; margin-top: 4mm; font-variant-numeric: tabular-nums; }
+.guide-sum > * { padding: 1mm 0; }
+.guide-sum dd { text-align: right; }
+.guide-sum > :nth-last-child(-n+2) { border-top: 1px solid var(--ink); font: bold 15pt Alegreya, Georgia, serif; }
+.hunt-results table { width: 100%; border-collapse: collapse; margin-block: 2mm; font: inherit; }
+.hunt-results th, .hunt-results td { padding: 1.6mm 2mm; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+.hunt-results thead { background: var(--plate); }
+.hunt-results th:first-child { width: 23%; }
+.hunt-results th:last-child { width: 21%; }
+.guide-facts { padding: 2.2mm 5mm; font-size: 10pt; letter-spacing: .08em; }
+.pitch-table {
+    display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 3mm; align-items: center;
+    background: var(--plate); padding: 3.5mm 2mm;
+}
+.pitch-side, .pitch-choice { display: grid; justify-items: center; gap: 2mm; --mini-width: 33mm; }
+.pitch-choice { --mini-width: 58mm; }
+.pitch-inn { --mini-width: 15.5mm; gap: 1mm; padding-block: 10mm; }
+.pitch-inn .guide-mini { margin-inline: -2mm; transform: rotate(-6deg); }
+.pitch-inn .guide-mini:nth-child(even) { transform: rotate(5deg) translateY(-2mm); }
+.pitch-row { --mini-width: 21mm; gap: 3mm; }
+.pitch-company { --mini-width: 16mm; }
+.pitch-side .guide-tag, .pitch-choice .guide-tag { font-size: 8pt; letter-spacing: .09em; }
+.pitch-decision { text-align: center; padding: 0 2mm; }
+.guide-pitch .guide-pair { padding-top: 2.5mm; font-size: 10.6pt; }
+.pitch-close { padding: 2mm 3mm; text-align: center; font-size: 10pt; }
+.guide-pitch .guide-bottom { text-align: center; font-size: 10pt; }
+.guide-pitch .guide-bottom p { margin-top: 1.5mm; }
+@media screen and (max-width: 800px) {
+    .guide-sheet { width: 100%; margin: 0 0 1rem; padding: 6vw; min-height: auto; }
+    footer.guide-running { position: static; }
+    .guide-running, .guide-links, .guide-facts { flex-wrap: wrap; gap: 2mm; }
+    .guide-feature, .guide-pair { grid-template-columns: 1fr; justify-items: center; }
+    .guide-title .guide-facts { gap: 2mm 5mm; }
+    .guide-map { width: 100%; --mini-width: min(11mm, 11vw); }
+    .guide-hand { flex-wrap: wrap; --mini-width: min(22mm, 21vw); }
+    .guide-orientations { flex-direction: column; align-items: stretch; gap: 4mm; }
+    .guide-chain { flex-wrap: wrap; }
+    .guide-chain-cards { --mini-width: min(27mm, 25vw); width: 100%; gap: 3mm; }
+    .guide #legend .guide-sequence { --mini-width: min(28mm, 18vw); gap: 1mm; }
+    .guide-recruitment { --mini-width: min(24mm, 13vw); }
+    .guide-company { padding-inline: 1.5vw; }
+    .guide-arrow { font-size: min(15pt, 4vw); }
+    .guide-checks { --mini-width: min(32mm, 31vw); }
+    #risk .guide-pair { gap: 4mm; }
+    .guide-tally { grid-template-columns: 1fr; }
+    .guide-trophies { --mini-width: min(30mm, 22vw); }
+    .pitch-table { grid-template-columns: 1fr 1fr; }
+    .pitch-choice { grid-row: 1; grid-column: 1 / -1; }
+    .pitch-side { --mini-width: min(27mm, 30vw); }
+    .pitch-inn { --mini-width: 13vw; padding: 2mm 0; flex-wrap: wrap; }
+    .pitch-row { --mini-width: 16vw; flex-wrap: wrap; }
+    .pitch-company { --mini-width: 11vw; }
+    .guide-caption { white-space: normal; text-align: center; }
+    .guide h1 { font-size: 12vw; }
+    .guide-list { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 560px) {
+    .guide-recruitment { flex-direction: column; --mini-width: min(24mm, 22vw); gap: 3mm; }
+    .guide-company { border-inline: 0; border-block: 1px solid var(--line); padding: 3mm; }
+}
+@media print {
+    .guide-sheet { margin: 0; min-height: 296.5mm; break-after: page; }
+    .guide-sheet:last-child { break-after: auto; }
+    /* A browser printout should not link back to the local preview server. */
+    .guide-rules a { display: contents; text-decoration: none; }
+}

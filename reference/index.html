@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grumholt Inn · Player reference</title>
+    <base href="../game/">
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="hunt-cards.css">
+    <link rel="stylesheet" href="../rules/guide.css">
+    <style>@page { size: A4 portrait; margin: 0; }</style></head>
+<body>
+
+<nav class="toolbar" aria-label="Game documents"><a class="wordmark" href="../cards/">Grumholt Inn</a>
+        <a href="../rules/">Rules</a><a href="../reference/">Player reference</a>
+        <a href="../rules/Grumholt-Inn-rules.pdf">Rules PDF</a>
+        <a href="./">Play</a><button type="button" onclick="window.print()">Print / Save PDF</button></nav>
+<main class="guide"><article class="guide-sheet" id="reference"><h2 class="guide-heading">Grumholt Inn · Your turn</h2>
+    <h3>1 &nbsp; Take one action or pass</h3>
+    <p>Discard a hand card for its printed action. In the solo browser game you may instead discard two for any legal action.</p>
+    <div class="guide-action"><svg class="icon icon-recruit" role="img" aria-label="recruit"><use href="icons.svg#recruit"></use></svg><p><b>Recruit.</b> Move one or two singles or one double from hand to company. Resolve After Recruit effects.</p></div>
+    <div class="guide-action"><svg class="icon icon-boast" role="img" aria-label="Toast"><use href="icons.svg#boast"></use></svg><p><b>Toast.</b> Discard any number of other hand cards, even zero. Draw two if possible, applying draw replacements. Resolve After Toast effects.</p></div>
+    <div class="guide-action"><svg class="icon icon-hunt" role="img" aria-label="hunt"><use href="icons.svg#hunt"></use></svg><p><b>Hunt.</b> Choose another hand card as the contract. Its name must be new to your Legend. Apply discounts and commit company cards to cover Blades and Mystics separately. Check legality before spending your action.</p></div>
+    <div class="guide-note"><p><b>Fully paid?</b> You win immediately. <b>Short?</b> For each missing helper you need one company card (committed cards count) and one card to reveal.</p>
+        <p>Use preparation effects. Reveal one card per missing helper. Compare each top-right number with the contract’s. A saving draw can replace one match once per Hunt. Any remaining match means failure.</p></div>
+    <div class="hunt-results"><h3>Resolving a Hunt</h3>
+<p>Discard the action card at the start of the Hunt. A bonus Hunt requires no action card.</p>
+<table><thead><tr><th>Hunt</th><th>Also discard</th><th>Contract</th></tr></thead>
+<tbody><tr><th>Fully paid</th><td>All committed cards.</td><td>Add to Legend</td></tr>
+<tr><th>Risky, successful</th><td>All revealed cards and all committed cards.</td><td>Add to Legend</td></tr>
+<tr><th>Risky, failed</th><td>All revealed cards and 1 company card per missing helper. Apply any reductions to your losses before selecting which company cards to discard.</td><td>Return to hand</td></tr></tbody></table>
+<p>After a failed Hunt you may discard committed or uncommitted cards. Keep all other company cards.</p></div>
+    <p><b>On success,</b> resolve the monster’s defeat effect, then existing trophies oldest first, then claim it. <b>On failure,</b> resolve failure rewards after losses.</p>
+    <h3>2 &nbsp; Resolve bonus actions in the order earned</h3>
+    <p>Skip any you decline or cannot use. Continue even after a failure or escape.</p>
+    <h3>3 &nbsp; Draft once, even if you passed, failed or fled</h3>
+    <p>Take one Inn card into hand and refill its place. Recycle the discard as needed. In the solo browser game, skip draws or drafts above eight cards in hand.</p>
+    <footer class="guide-running"><span>Designed by A. B. Hansen</span>
+            <span>Illustrated by Patrice Long</span></footer></article></main></body></html>
