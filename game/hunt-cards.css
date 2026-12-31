@@ -52,7 +52,7 @@
 .catalogue > .hunt-card, .catalogue > .sheet-cell > .hunt-card { top: calc(2 * var(--hunt-unit)); }
 .print-preview > .print-sheet { top: calc(2 * var(--unit)); }
 .hunt-card.hunt-card-back {
-    --hunt-back-field: #20211e;
+    --hunt-paper: #20211e;
     --hunt-ink: #f3e8ce;
     grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: calc(3 * var(--hunt-unit));
@@ -60,15 +60,6 @@
     isolation: isolate;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
-}
-.hunt-card-back::before {
-    content: "";
-    position: absolute;
-    inset: calc(2 * var(--hunt-unit));
-    border-radius: var(--hunt-unit);
-    background: var(--hunt-back-field);
-    z-index: -1;
-    pointer-events: none;
 }
 .hunt-back-artwork {
     display: flex;
@@ -175,7 +166,7 @@
     text-transform: uppercase;
 }
 .hunt-stats .hunt-theme { color: var(--hunt-family); font-size: calc(2.25 * var(--hunt-unit)); }
-.print-preview.white-background .hunt-card { --hunt-paper: #fff; --hunt-family: var(--hunt-ink); }
+.print-preview.white-background .hunt-card:not(.hunt-card-back) { --hunt-paper: #fff; --hunt-family: var(--hunt-ink); }
 .hunt-amount, .hunt-renown { display: inline-flex; align-items: center; gap: calc(.6 * var(--hunt-unit)); }
 .hunt-amount { font-size: calc(3.175 * var(--hunt-unit)); font-weight: 700; }
 .hunt-card .icon { width: calc(3.2 * var(--hunt-unit)); height: calc(3.2 * var(--hunt-unit)); }

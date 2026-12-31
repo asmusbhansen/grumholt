@@ -60,6 +60,7 @@ footer.guide-running {
 .guide-lead { font: 15.5pt/1.22 Alegreya, Georgia, serif; text-align: center; color: var(--ink); }
 .guide-note { padding: 3mm 0; }
 .guide-bottom { margin-top: auto; }
+.guide-family { color: var(--hunt-family); }
 .guide-pair, .guide-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
 .guide-feature { grid-template-columns: 70mm 1fr; align-items: center; gap: 9mm; }
 .guide-feature .hunt-card { box-shadow: none; outline: 1px solid var(--line); border-radius: 3mm; }
@@ -211,6 +212,12 @@ footer.guide-running {
 .pitch-side .guide-tag, .pitch-choice .guide-tag { font-size: 8pt; letter-spacing: .09em; }
 .pitch-decision { text-align: center; padding: 0 2mm; }
 .guide-pitch .guide-pair { padding-top: 2.5mm; font-size: 10.6pt; }
+.pitch-families {
+    display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 2mm;
+    font: bold 11pt/1.2 Alegreya, Georgia, serif;
+}
+.pitch-families span { display: flex; align-items: center; gap: 1.5mm; }
+.pitch-families .icon { width: 5mm; height: 5mm; }
 .pitch-close { padding: 2mm 3mm; text-align: center; font-size: 10pt; }
 .guide-pitch .guide-bottom { text-align: center; font-size: 10pt; }
 .guide-pitch .guide-bottom p { margin-top: 1.5mm; }
